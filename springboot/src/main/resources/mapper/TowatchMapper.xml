@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.TowatchMapper">
+
+    <sql id="Base_Column_List">
+        id,user_id,movie_id,director_id,type_id
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Towatch">
+        select towatch.*, director.name as directorName, movie.img as movieImg, movie.name as movieName, type.Name as typeName
+        from towatch
+        left join director on towatch.director_id = director.id
+        left join movie on towatch.movie_id = movie.id
+        left join type on towatch.type_id = type.id
+        <where>
+            <if test="id != null"> and id= #{id}</if>
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="directorId != null"> and director_id = #{directorId}</if>
+            <if test="movieId != null"> and movie_id = #{movieId}</if>
+            <if test="typeId != null"> and type_id = #{typeId}</if>
+        </where>
+    </select>
+
+
+    <select id="selectById" resultType="com.example.entity.Towatch">
+        select
+        <include refid="Base_Column_List" />
+        from towatch
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from towatch
+        where  id = #{id}
+    </delete>
+
+
+    <insert id="insert" parameterType="com.example.entity.Towatch" useGeneratedKeys="true">
+        insert into towatch
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="directorId != null">director_id,</if>
+            <if test="movieId != null">movie_id,</if>
+            <if test="typeId != null">type_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="directorId != null">#{directorId},</if>
+            <if test="movieId != null">#{movieId},</if>
+            <if test="typeId != null">#{typeId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Towatch">
+        update towatch
+        <set>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="directorId != null">
+                director_id = #{directorId},
+            </if>
+            <if test="movieId != null">
+                movie_id = #{movieId},
+            </if>
+            <if test="typeId != null">
+                type_id = #{typeId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>

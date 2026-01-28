@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.MovieMapper">
+
+    <sql id="Base_Column_List">
+        id,name,description,img,count,type_id,director_id,language,number,score,intro,actor,date,time,country
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Movie">
+        select movie.*, type.name as typeName, director.name as directorName
+        from movie
+        left join type on movie.type_id = type.id
+        left join director on movie.director_id = director.id
+        <where>
+            <if test="id != null"> and id= #{id}</if>
+            <if test="name != null"> and movie.name like concat('%', #{name}, '%')</if>
+            <if test="description != null"> and description= #{description}</if>
+            <if test="img != null"> and img= #{img}</if>
+            <if test="count != null"> and count= #{count}</if>
+            <if test="typeId != null"> and type_id= #{typeId}</if>
+            <if test="directorId != null"> and director_id= #{directorId}</if>
+            <if test="language != null"> and language= #{language}</if>
+            <if test="number != null"> and number= #{number}</if>
+            <if test="intro != null"> and intro= #{intro}</if>
+            <if test="actor != null"> and actor= #{actor}</if>
+            <if test="date != null"> and date= #{date}</if>
+            <if test="time != null"> and time= #{time}</if>
+            <if test="country != null"> and country= #{country}</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.Movie">
+        select movie.*, director.name as directorName, type.name as typeName
+        from movie
+                 left join director on movie.director_id = director.id
+                 left join type on movie.type_id = type.id
+        where movie.id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from movie
+        where  id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.Movie" useGeneratedKeys="true">
+        insert into movie
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="img != null">img,</if>
+            <if test="count != null">count,</if>
+            <if test="typeId != null">type_id,</if>
+            <if test="directorId != null">director_id,</if>
+            <if test="language != null">language,</if>
+            <if test="number != null">number,</if>
+            <if test="score != null">score,</if>
+            <if test="intro != null">intro,</if>
+            <if test="actor != null">actor,</if>
+            <if test="date != null">date,</if>
+            <if test="sum != null">sum,</if>
+            <if test="time != null">time,</if>
+            <if test="country != null">country,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="img != null">#{img},</if>
+            <if test="sum != null">#{sum},</if>
+            <if test="count != null">#{count},</if>
+            <if test="typeId != null">#{typeId},</if>
+            <if test="directorId != null">#{directorId},</if>
+            <if test="language != null">#{language},</if>
+            <if test="number != null">#{number},</if>
+            <if test="score != null">#{score},</if>
+            <if test="intro != null">#{intro},</if>
+            <if test="actor != null">#{actor},</if>
+            <if test="date != null">#{date},</if>
+            <if test="time != null">#{time},</if>
+            <if test="country != null">#{country},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Movie">
+        update movie
+        <set>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="count != null">
+                count = #{count},
+            </if>
+            <if test="typeId != null">
+                type_id = #{typeId},
+            </if>
+            <if test="directorId != null">
+                director_id = #{directorId},
+            </if>
+            <if test="language != null">
+                language = #{language},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="actor != null">
+                actor = #{actor},
+            </if>
+            <if test="number != null">
+                number = #{number},
+            </if>
+            <if test="score != null">
+                score = #{score},
+            </if>
+            <if test="intro != null">
+                intro = #{intro},
+            </if>
+            <if test="country != null">
+                country= #{country},
+            </if>
+            <if test="date != null">
+                date = #{date},
+            </if>
+            <if test="sum != null">
+                sum = #{sum},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

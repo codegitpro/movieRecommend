@@ -1,0 +1,200 @@
+.manager-container {
+    background-color: rgb(237,209,230);
+    min-height: 100vh;
+}
+.Btn {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 45px;
+    border: none;
+    background-color: rgb(204,204,204);
+    cursor: pointer;
+}
+
+.Btn::before {
+    width: 70%;
+    height: 2px;
+    position: absolute;
+    content: "";
+    filter: blur(1px);
+    top: 7px;
+    border-radius: 50%;
+}
+
+.Btn::after {
+    width: 70%;
+    height: 2px;
+    position: absolute;
+    background-color: rgba(250, 250, 250, 0.137);
+    content: "";
+    filter: blur(1px);
+    bottom: 7px;
+    border-radius: 50%;
+}
+.Btn:hover {
+    animation: jello-horizontal 0.9s both;
+}
+.Btn .tooltip-text {
+    position: absolute;
+    top: 100%; /* 将文字框定位在按钮下方 */
+    left: 50%;
+    transform: translateX(-50%); /* 水平居中 */
+    width: auto;
+    padding: 5px 10px;
+    background-color: rgba(0, 0, 0, 0.7); /* 背景色 */
+    color: white; /* 文字颜色 */
+    border-radius: 5px;
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none; /* 防止文字框干扰点击事件 */
+    white-space: nowrap; /* 防止文字换行 */
+    margin-top: 10px; /* 根据需要调整与按钮底部的间距 */
+}
+.Btn:hover .tooltip-text {
+    opacity: 1;
+    visibility: visible;
+}
+@keyframes jello-horizontal {
+    0% {
+        transform: scale3d(1, 1, 1);
+    }
+
+    30% {
+        transform: scale3d(1.25, 0.75, 1);
+    }
+
+    40% {
+        transform: scale3d(0.75, 1.25, 1);
+    }
+
+    50% {
+        transform: scale3d(1.15, 0.85, 1);
+    }
+
+    65% {
+        transform: scale3d(0.95, 1.05, 1);
+    }
+
+    75% {
+        transform: scale3d(1.05, 0.95, 1);
+    }
+
+    100% {
+        transform: scale3d(1, 1, 1);
+    }
+}
+
+.manager-header {
+    height: 80px;
+    display: flex;
+    background-color: transparent;
+}
+
+.manager-header-right {
+    width: 200px;
+    display: flex;
+    align-items: center
+}
+
+
+.title {
+    flex: 1;
+    margin-left: 5px;
+    font-size: 20px;
+    font-weight: bold;
+    color: lightcoral;
+}
+
+.manager-header-center {
+    flex: 1;
+    width: 0;
+    display: flex;
+    align-items: center
+}
+.avatar {
+    align-items: center;
+    color: #ccc;
+    cursor: default;
+}
+
+.avatar img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.manager-main {
+    display: flex;
+    margin-top: 20px;
+}
+
+.manager-main-left {
+    width: 150px !important;
+    min-height: calc(100vh - 80px);
+}
+.manager-main-left .icon {
+    align-items: center;
+    color: #ccc;
+    cursor: default;
+}
+
+.manager-main-left .icon img {
+    width: 80px;
+    border-radius: 50%;
+}
+
+.manager-main-right {
+    flex: 1;
+    width: 0;
+    padding-right: 10px;
+    padding-bottom: 10px;
+}
+
+.manager-main-right .search {
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.manager-main-right .operation {
+    margin-top: 5px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.manager-main-right .table {
+    margin-top: 5px;
+    padding: 15px 10px;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.manager-main-right .table .pagination {
+    margin-top: 10px;
+}
+
+.card {
+    padding: 20px;
+    background-color: transparent;
+    border-radius: 5px;
+}
+
+
+
+/* ElementUI */
+
+.el-breadcrumb__inner {
+    color: #ccc !important;
+}
+
+.el-breadcrumb {
+    margin-left: 10px;
+}
+th.el-table__cell {
+    background-color: #f8f8f8 !important;
+    color: #666;
+}

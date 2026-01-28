@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.mapper.StatisticsMapper">
+
+    <!-- 获取前十导演电影数量 -->
+    <select id="getDirectorMovieCount" resultType="com.example.dto.DirectorMovieCountDTO">
+        SELECT d.name, COUNT(m.id) AS count
+        FROM movie m
+            LEFT JOIN director d ON m.director_id = d.id
+        GROUP BY d.id, d.name
+        ORDER BY count DESC
+            LIMIT 10
+    </select>
+
+    <!-- 获取年度电影数量统计 -->
+    <select id="getYearMovieCount" resultType="com.example.dto.YearMovieCountDTO">
+        SELECT
+            YEAR(date) AS year,
+            COUNT(id) AS count
+        FROM movie
+        WHERE
+             date IS NOT NULL
+        GROUP BY YEAR(date)
+        ORDER BY year ASC
+    </select>
+
+    <!-- 获取电影评分分布 -->
+    <select id="getMovieScoreDistribution" resultType="com.example.dto.MovieScoreDistributionDTO">
+        SELECT
+            CASE
+                WHEN score &gt;= 9 THEN 9
+                WHEN score &gt;= 8 THEN 8
+                WHEN score &gt;= 7 THEN 7
+                WHEN score &gt;= 6 THEN 6
+                ELSE 5
+                END AS score,
+            ROUND((COUNT(*) / (SELECT COUNT(*) FROM movie WHERE score IS NOT NULL)) * 100) AS ratio
+        FROM movie
+        WHERE score IS NOT NULL
+        GROUP BY
+            CASE
+                WHEN score &gt;= 9 THEN 9
+                WHEN score &gt;= 8 THEN 8
+                WHEN score &gt;= 7 THEN 7
+                WHEN score &gt;= 6 THEN 6
+                ELSE 5
+                END
+        ORDER BY score DESC
+    </select>
+
+    <!-- 获取电影分类占比 -->
+    <select id="getMovieTypeRatio" resultType="com.example.dto.MovieTypeRatioDTO">
+        SELECT t.name, COUNT(m.id) AS value
+        FROM movie m
+            LEFT JOIN type t ON m.type_id = t.id
+        GROUP BY t.id, t.name
+        ORDER BY value DESC
+    </select>
+
+</mapper>

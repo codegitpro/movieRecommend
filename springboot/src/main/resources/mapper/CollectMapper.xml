@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CollectMapper">
+
+    <sql id="Base_Column_List">
+        id,user_id,movie_id,director_id,type_id
+    </sql>
+
+    <select id="selectAll" resultType="com.example.entity.Collect">
+        select collect.*, director.name as directorName, movie.img as movieImg, movie.name as movieName, type.Name as typeName
+        from collect
+        left join director on collect.director_id = director.id
+        left join movie on collect.movie_id = movie.id
+        left join type on collect.type_id = type.id
+        <where>
+            <if test="id != null"> and id= #{id}</if>
+            <if test="userId != null"> and user_id = #{userId}</if>
+            <if test="directorId != null"> and director_id = #{directorId}</if>
+            <if test="movieId != null"> and movie_id = #{movieId}</if>
+            <if test="typeId != null"> and type_id = #{typeId}</if>
+        </where>
+    </select>
+
+
+    <select id="selectById" resultType="com.example.entity.Collect">
+        select
+        <include refid="Base_Column_List" />
+        from collect
+        where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from collect
+        where  id = #{id}
+    </delete>
+
+
+    <insert id="insert" parameterType="com.example.entity.Collect" useGeneratedKeys="true">
+        insert into collect
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="directorId != null">director_id,</if>
+            <if test="movieId != null">movie_id,</if>
+            <if test="typeId != null">type_id,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="directorId != null">#{directorId},</if>
+            <if test="movieId != null">#{movieId},</if>
+            <if test="typeId != null">#{typeId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.Collect">
+        update collect
+        <set>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="directorId != null">
+                director_id = #{directorId},
+            </if>
+            <if test="movieId != null">
+                movie_id = #{movieId},
+            </if>
+            <if test="typeId != null">
+                type_id = #{typeId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+</mapper>
